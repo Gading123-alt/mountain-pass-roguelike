@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls -- ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0b1220; color: #dbe7f3;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    display: flex; gap: 14px; padding: 12px; align-items: flex-start;
+  }
+  #map {
+    margin: 0; font-size: 18px; line-height: 1.12; letter-spacing: 2px;
+    background: #101a2c; border: 2px solid #2b3f5c; border-radius: 10px;
+    padding: 14px 16px; white-space: pre;
+  }
+  #panel {
+    width: 348px; background: #101a2c; border: 2px solid #2b3f5c;
+    border-radius: 10px; padding: 12px 16px; font-size: 13.5px; line-height: 1.38;
+  }
+  #panel h1 { font-size: 21px; margin: 0 0 2px; color: #ffd94d; letter-spacing: 1px; }
+  #panel h2 { font-size: 14px; margin: 14px 0 4px; color: #7ef0d4; text-transform: uppercase; }
+  #panel p { margin: 5px 0; }
+  .sub { color: #8fa8bf; margin-top: 0; }
+  .hp { color: #ff6b81; letter-spacing: 2px; }
+  .clue { color: #7ef0d4; font-style: italic; }
+  .log { color: #c9d8e8; min-height: 66px; }
+  .keys { color: #8fa8bf; font-size: 13px; }
+  .credits { color: #6d849c; font-size: 12.5px; border-top: 1px solid #2b3f5c; padding-top: 8px; }
+  #banner {
+    display: none; position: fixed; left: 50%; top: 42%;
+    transform: translate(-50%, -50%); background: #16263f;
+    border: 3px solid #ffd94d; border-radius: 12px; padding: 22px 30px;
+    font-size: 24px; font-weight: bold; color: #fff; max-width: 760px;
+    text-align: center; box-shadow: 0 18px 60px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<pre id="map"></pre>
+<aside id="panel"></aside>
+<div id="banner"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
