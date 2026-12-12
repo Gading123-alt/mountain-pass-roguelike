@@ -1,46 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>When the Mountain Calls -- ASCII Roguelike</title>
+<title>THE PASS REMEMBERS YOUR FOOTPRINTS</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: #0b1220; color: #dbe7f3;
-    font-family: ui-monospace, Menlo, Consolas, monospace;
-    display: flex; gap: 14px; padding: 12px; align-items: flex-start;
-  }
-  #map {
-    margin: 0; font-size: 18px; line-height: 1.12; letter-spacing: 2px;
-    background: #101a2c; border: 2px solid #2b3f5c; border-radius: 10px;
-    padding: 14px 16px; white-space: pre;
-  }
-  #panel {
-    width: 348px; background: #101a2c; border: 2px solid #2b3f5c;
-    border-radius: 10px; padding: 12px 16px; font-size: 13.5px; line-height: 1.38;
-  }
-  #panel h1 { font-size: 21px; margin: 0 0 2px; color: #ffd94d; letter-spacing: 1px; }
-  #panel h2 { font-size: 14px; margin: 14px 0 4px; color: #7ef0d4; text-transform: uppercase; }
-  #panel p { margin: 5px 0; }
-  .sub { color: #8fa8bf; margin-top: 0; }
-  .hp { color: #ff6b81; letter-spacing: 2px; }
-  .clue { color: #7ef0d4; font-style: italic; }
-  .log { color: #c9d8e8; min-height: 66px; }
-  .keys { color: #8fa8bf; font-size: 13px; }
-  .credits { color: #6d849c; font-size: 12.5px; border-top: 1px solid #2b3f5c; padding-top: 8px; }
-  #banner {
-    display: none; position: fixed; left: 50%; top: 42%;
-    transform: translate(-50%, -50%); background: #16263f;
-    border: 3px solid #ffd94d; border-radius: 12px; padding: 22px 30px;
-    font-size: 24px; font-weight: bold; color: #fff; max-width: 760px;
-    text-align: center; box-shadow: 0 18px 60px rgba(0,0,0,.6);
-  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #0a0f1e; color: #eaf2ff; font-family: Georgia, serif;
+         display: flex; justify-content: center; padding: 12px; }
+  #wrap { width: 1240px; }
+  h1 { font-size: 38px; letter-spacing: 2px; color: #bfe3ff; text-shadow: 0 3px 0 #1d4a7a, 0 8px 22px #000; }
+  #sub { font-size: 18px; color: #9fd8ff; font-style: italic; margin: 2px 0 8px; }
+  #stage { display: flex; gap: 12px; }
+  #board { align-self: flex-start; flex: none; border: 4px solid #4a7ab5; border-radius: 10px;
+           box-shadow: 0 18px 50px #000; background: #0d1526; }
+  #side { width: 316px; display: flex; flex-direction: column; gap: 9px; }
+  .panel { background: linear-gradient(160deg, #16283f, #0d1a2c); border: 2px solid #2e5a8f;
+           border-radius: 10px; padding: 9px 12px; }
+  .panel h2 { font-size: 14px; letter-spacing: 2px; color: #ffd97a; margin-bottom: 5px; }
+  .row { display: flex; justify-content: space-between; font-size: 16px; padding: 1.5px 0; }
+  .row b { color: #fff; }
+  #quest { font-size: 17px; line-height: 1.4; }
+  #deeds { font-size: 15px; line-height: 1.45; color: #c9e4ff; }
+  #log { min-height: 62px; font-size: 17px; line-height: 1.35; color: #ffe9b0; }
+  button { font: inherit; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 8px;
+           border: 2px solid #ffd97a; background: #1d4a7a; color: #fff3d6; padding: 8px 10px; }
+  button:hover { background: #2a639e; }
+  .choice { display: block; width: 100%; margin: 6px 0; text-align: left; }
+  #encounter { display: none; border-color: #ffb02e; background: linear-gradient(160deg, #3f2a10, #2c1c08); }
+  #banner { display: none; margin-top: 10px; padding: 14px; text-align: center; font-size: 28px; font-weight: bold;
+            border-radius: 10px; background: #14532d; border: 3px solid #ffd97a; }
 </style>
 </head>
 <body>
-<pre id="map"></pre>
-<aside id="panel"></aside>
-<div id="banner"></div>
-<script type="module" src="src/main.js"></script>
+<div id="wrap">
+  <h1>THE PASS REMEMBERS YOUR FOOTPRINTS</h1>
+  <div id="sub">Climb 9 regions, take the Star Bell, then walk home through a pass your own deeds have changed.</div>
+  <div id="stage">
+    <canvas id="board" width="900" height="640"></canvas>
+    <div id="side">
+      <div class="panel"><h2>EXPEDITION</h2>
+        <div class="row"><span>🎲 Seed</span><b id="hud-seed">—</b></div>
+        <div class="row"><span>🏔 Region</span><b id="hud-region">1 / 9</b></div>
+        <div class="row"><span>❤️ Health</span><b id="hud-hp">20</b></div>
+        <div class="row"><span>🍞 Food</span><b id="hud-food">6</b></div>
+        <div class="row"><span>🧥 Warmth</span><b id="hud-warmth">10</b></div>
+        <div class="row"><span>👣 Turns</span><b id="hud-turns">0</b></div>
+      </div>
+      <div class="panel"><h2>QUEST &amp; CLUE</h2><div id="quest"></div></div>
+      <div class="panel"><h2>GEAR — IT DECIDES FOR YOU</h2><div id="gear" style="font-size:16px;line-height:1.5"></div></div>
+      <div class="panel" id="encounter"><h2 id="enc-title">ENCOUNTER</h2><div id="enc-text" style="font-size:16px;line-height:1.4"></div><div id="enc-choices"></div></div>
+      <div class="panel"><h2>THE PASS REMEMBERS</h2><div id="deeds">No deeds yet. The snow is blank.</div></div>
+      <div class="panel"><h2>LOG</h2><div id="log">The mountain is listening.</div></div>
+      <button id="btn-auto">▶ Autopilot the climb</button>
+      <button id="btn-new">↻ New seed</button>
+      <div class="panel" style="font-size:14px;line-height:1.45">Move <b>←↑↓→ / WASD</b>. Reach the <b>&gt;</b> gate east. Gear opens routes: 🥾 crampons cross ice, 🏮 lantern lights caves, 🪢 rope climbs cliffs, 🧂 salt scares wolves. Credits: art &amp; code original, ASCII glyphs only.</div>
+    </div>
+  </div>
+  <div id="banner"></div>
+</div>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
 </body>
 </html>

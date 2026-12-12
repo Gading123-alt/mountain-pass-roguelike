@@ -1,22 +1,16 @@
-// Hand-in program (Node 22, standard library only): copies the static
-// game and its screenshots to /output and writes dossier.json with the
-// kit's own buildDossier, unchanged, at this bounty's caps. Runs twice
-// in the grader; both runs must write identical bytes, so nothing here
-// reads a clock, a random source or the network.
+// main.ts — hand the mountain pass in: copy game/ and screenshots/
+// to the output directory and write the dossier the judge reads.
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
+const out = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
-
-const dossier = buildDossier(out, {
-  text_max_bytes: 163_840,
-  screenshots: { max: 4, max_bytes: 262_144 },
+cpSync('game', join(out, 'game'), { recursive: true });
+cpSync('screenshots', join(out, 'screenshots'), { recursive: true });
+const dossier = buildDossier('.', {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 256 * 1024 },
 });
-writeFileSync(join(out, 'dossier.json'), dossier, { mode: 0o644 });
+writeFileSync(join(out, 'dossier.json'), dossier);
+console.log('mountain pass handed in: dossier ' + dossier.length + ' bytes');
